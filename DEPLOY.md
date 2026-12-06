@@ -43,7 +43,7 @@ domain**:
 
 1. In Vercel → Domains, add `futurebody.app` and `*.futurebody.app`.
 2. Point your DNS at Vercel (CNAME `*.futurebody.app` → `cname.vercel-dns.com`).
-3. Done — any new `daniel.futurebody.app` or `gymco.futurebody.app` resolves
+3. Done — any new `coach-sample.futurebody.app` or `gymco.futurebody.app` resolves
    to the same deploy and the app self-themes via `organizations.branding`.
 
 The apex (`futurebody.app` / `www.futurebody.app`) falls back to the stock
@@ -82,7 +82,7 @@ front of it) before the next native build:
 For per-trainer white-label native apps, bake the org slug in at build time:
 
 ```bash
-VITE_ORG_SLUG=daniel npm run build && npx cap sync
+VITE_ORG_SLUG=coach-sample npm run build && npx cap sync
 ```
 
 This makes the native app boot directly into that trainer's org without

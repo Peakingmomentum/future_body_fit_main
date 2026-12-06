@@ -36,7 +36,7 @@ interface OrgContextType {
 const OrgContext = createContext<OrgContextType | undefined>(undefined)
 
 // Resolve which org the current browser context belongs to.
-// Web: subdomain (e.g. `daniel.futurebody.app` → slug `daniel`).
+// Web: subdomain (e.g. `coach-sample.futurebody.app` → slug `coach-sample`).
 // Native: process.env.VITE_ORG_SLUG baked at build time.
 // Authed user: their profile.org_id takes precedence over both.
 function resolveSlugFromHost(): string | null {

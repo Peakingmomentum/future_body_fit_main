@@ -3,7 +3,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { DemoBanner } from "@/demo/DemoBanner";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { OrgProvider } from "@/contexts/OrgContext";
 import { ThemeProvider } from "@/contexts/ThemeProvider";
@@ -21,7 +22,6 @@ import Workouts from "./pages/Workouts";
 import AICoach from "./pages/AICoach";
 import Nutrition from "./pages/Nutrition";
 import Community from "./pages/Community";
-import AffiliateRedirect from "./pages/AffiliateRedirect";
 import NotFound from "./pages/NotFound";
 import TrainerDashboard from "./pages/trainer/TrainerDashboard";
 import TrainerBranding from "./pages/trainer/TrainerBranding";
@@ -53,8 +53,11 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <DemoBanner />
           <Routes>
-            <Route path="/" element={<Landing />} />
+            {/* Demo: open straight into the app as the sample member */}
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/welcome" element={<Landing />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/transformation" element={<Transformation />} />
@@ -65,8 +68,7 @@ const App = () => (
             <Route path="/ai-coach" element={<AICoach />} />
             <Route path="/nutrition" element={<Nutrition />} />
             <Route path="/community" element={<Community />} />
-            <Route path="/r/:code" element={<AffiliateRedirect />} />
-            <Route path="/trainer" element={<TrainerDashboard />} />
+                        <Route path="/trainer" element={<TrainerDashboard />} />
             <Route path="/trainer/branding" element={<TrainerBranding />} />
             <Route path="/trainer/library" element={<TrainerLibrary />} />
             <Route path="/trainer/meals" element={<TrainerMeals />} />

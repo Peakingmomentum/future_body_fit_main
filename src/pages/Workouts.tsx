@@ -6,6 +6,7 @@ import { useUserRole } from '@/hooks/useUserRole';
 import { WorkoutHub } from '@/components/WorkoutHub';
 import { AdminExerciseManager } from '@/components/AdminExerciseManager';
 import { AppNav } from '@/components/AppNav';
+import { WorkoutLibrary } from '@/components/WorkoutLibrary';
 import { Loader2 } from 'lucide-react';
 
 export default function Workouts() {
@@ -55,6 +56,8 @@ export default function Workouts() {
             todayCompletedCount={todayCompletedCount}
             completedCount={completedCount}
           />
+
+          <WorkoutLibrary onStart={createTodayLog} />
 
           
         </div>

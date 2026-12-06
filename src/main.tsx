@@ -5,7 +5,10 @@ import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "@fontsource/space-grotesk/500.css";
 import "@fontsource/space-grotesk/700.css";
+import { installDemoFetch } from "./demo/demoFetch";
 import App from "./App.tsx";
+
+installDemoFetch();
 import "./index.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

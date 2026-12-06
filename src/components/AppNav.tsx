@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { Dumbbell, Sparkles, Apple, MessageCircle, LayoutDashboard } from 'lucide-react';
+import { Dumbbell, Sparkles, Apple, MessageCircle, LayoutDashboard, Users, Briefcase } from 'lucide-react';
 
 const navItems = [
   { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
@@ -8,6 +8,8 @@ const navItems = [
   { label: 'Transformation', path: '/transformation', icon: Sparkles },
   { label: 'Nutrition', path: '/nutrition', icon: Apple },
   { label: 'AI Coach', path: '/ai-coach', icon: MessageCircle },
+  { label: 'Community', path: '/community', icon: Users },
+  { label: 'Trainer View', path: '/trainer', icon: Briefcase },
 ];
 
 export function AppNav() {

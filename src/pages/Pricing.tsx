@@ -7,6 +7,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useProfile } from '@/hooks/useProfile';
 import { Zap, Check, ArrowLeft, Loader2, RotateCcw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { IS_DEMO } from '@/demo/config';
 import { isNative } from '@/lib/platform';
 import {
   getOfferings,
@@ -102,6 +103,11 @@ export default function Pricing() {
           navigate('/dashboard?success=true');
         }
       } else {
+        // Demo branch: never start a real checkout.
+        if (IS_DEMO) {
+          toast({ title: 'Demo — no payment taken', description: 'Checkout is turned off in the sample app.' });
+          return;
+        }
         // Web: Stripe checkout
         const { data, error } = await supabase.functions.invoke('create-checkout', {
           body: { planId, userId: user.id },

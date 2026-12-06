@@ -22,6 +22,7 @@ import { TransformationTimeline } from '@/components/TransformationTimeline';
 import { FitnessBuddyChat } from '@/components/FitnessBuddyChat';
 import { ProfileSettingsDialog } from '@/components/ProfileSettingsDialog';
 import { WodBanner } from '@/components/WodBanner';
+import { ProgressHistory } from '@/components/ProgressHistory';
 import { 
   Zap, 
   Dumbbell, 
@@ -75,10 +76,24 @@ export default function Dashboard() {
     );
   }
 
+  // Consecutive weeks (ending this or last week) with at least one completed workout.
+  const completedDates = new Set(logs.filter(l => l.completed).map(l => l.workout_date));
+  const weekHasWorkout = (weeksBack: number) => {
+    for (let d = 0; d < 7; d++) {
+      const day = new Date();
+      const dow = (day.getDay() + 6) % 7; // Monday = 0
+      day.setDate(day.getDate() - dow - weeksBack * 7 + d);
+      if (completedDates.has(day.toISOString().split('T')[0])) return true;
+    }
+    return false;
+  };
+  let streakWeeks = 0;
+  for (let w = weekHasWorkout(0) ? 0 : 1; w < 52 && weekHasWorkout(w); w++) streakWeeks++;
+
   const stats = [
-    { label: 'Current Weight', value: `${profile?.current_weight || '—'} lbs`, icon: TrendingUp },
+    { label: 'Current Weight', value: `${latestPhoto?.weight_at_time || profile?.current_weight || '—'} lbs`, icon: TrendingUp },
     { label: 'Goal Weight', value: `${profile?.goal_weight || '—'} lbs`, icon: Target },
-    { label: 'Streak', value: '0 days', icon: Flame },
+    { label: 'Streak', value: `${streakWeeks} wk${streakWeeks === 1 ? '' : 's'}`, icon: Flame },
     { label: 'Workouts', value: String(completedCount), icon: Dumbbell },
   ];
 
@@ -181,6 +196,14 @@ export default function Dashboard() {
             </div>
           </CardContent>
         </Card>
+
+        <ProgressHistory
+          logs={logs}
+          photos={photos}
+          startWeight={profile?.current_weight}
+          goalWeight={profile?.goal_weight}
+          startDate={profile?.program_start_date}
+        />
 
         {/* Main Content */}
         <div className="space-y-6">

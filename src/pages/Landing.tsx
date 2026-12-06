@@ -20,10 +20,11 @@ import {
   Scale,
   Send
 } from 'lucide-react';
-import heroTransformationDay1 from '@/assets/hero-transformation-day1.jpg';
-import heroTransformationGoal from '@/assets/hero-transformation-goal.jpg';
-import heroTransformationHarold from '@/assets/hero-transformation-harold.jpg';
-import heroTransformationHaroldGoal from '@/assets/hero-transformation-harold-goal.jpg';
+// Demo branch: sample illustrations instead of member photos.
+const heroTransformationDay1 = '/demo/figure-day1.svg';
+const heroTransformationGoal = '/demo/figure-week12.svg';
+const heroSampleWeek4 = '/demo/figure-week4.svg';
+const heroSampleWeek12 = '/demo/figure-week12.svg';
 
 export default function Landing() {
   const { org } = useOrg();
@@ -161,7 +162,7 @@ export default function Landing() {
                     />
                     <div className="text-center mt-2">
                       <p className="font-semibold text-white">Day 1</p>
-                      <p className="text-sm text-muted-foreground">265 lbs</p>
+                      <p className="text-sm text-muted-foreground">212 lbs</p>
                     </div>
                   </div>
 
@@ -181,7 +182,7 @@ export default function Landing() {
                     />
                     <div className="text-center mt-2">
                       <p className="font-semibold text-primary">Week 12</p>
-                      <p className="text-sm text-muted-foreground">245 lbs</p>
+                      <p className="text-sm text-muted-foreground">185 lbs</p>
                     </div>
                   </div>
                 </div>
@@ -356,13 +357,13 @@ export default function Landing() {
                       AI
                     </div>
                     <img 
-                      src={heroTransformationHarold} 
+                      src={heroSampleWeek4} 
                       alt="Week 4 AI prediction" 
                       className="w-full aspect-[3/4] object-cover rounded-xl border-2 border-primary/50"
                     />
                     <div className="text-center mt-2">
                       <p className="font-semibold text-sm text-white">Week 4</p>
-                      <p className="text-xs text-muted-foreground">240 lbs target</p>
+                      <p className="text-xs text-muted-foreground">203 lbs target</p>
                     </div>
                   </div>
 
@@ -376,13 +377,13 @@ export default function Landing() {
                       GOAL
                     </div>
                     <img 
-                      src={heroTransformationHaroldGoal} 
+                      src={heroSampleWeek12} 
                       alt="Week 12 Goal transformation" 
                       className="w-full aspect-[3/4] object-cover rounded-xl border-2 border-primary/50"
                     />
                     <div className="text-center mt-2">
                       <p className="font-semibold text-sm text-primary">Week 12</p>
-                      <p className="text-xs text-muted-foreground">230 lbs</p>
+                      <p className="text-xs text-muted-foreground">185 lbs</p>
                     </div>
                   </div>
                 </div>
